@@ -4,84 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Travel journal</title>
+<meta name="claude:search" content="A personal travel journal app for logging trips with dates, notes, photos and the places visited. A full-width interactive world map pins every place and draws each trip's route, beside a summary of trips, places, days away and photos. Trips show as illustrated or photo cards you can search, sort, open, edit and delete, with backup and restore. Works like a travel diary, trip log or scrapbook.">
 <meta name="description" content="Log your trips with photos, notes and a map of every place you've visited.">
-<meta name="theme-color" content="#0b4a5b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4a5b'/%3E%3Cpath d='M32 12c-8.3 0-15 6.5-15 14.6C17 37.5 32 52 32 52s15-14.5 15-25.4C47 18.5 40.3 12 32 12z' fill='%23ff5a3c'/%3E%3Ccircle cx='32' cy='27' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
-<script src="js/theme.js"></script>
-<meta name="claude:search" content="A personal travel journal app for logging trips with dates, notes, photos and the places visited. Every place appears as a pin on an interactive world map, with each trip's route drawn between its stops. Trips show as photo cards you can search, sort, open, edit and delete. Works like a travel diary, trip log or scrapbook.">
+<meta name="theme-color" content="#0c3b4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c3b4a'/%3E%3Cpath d='M32 12c-8.3 0-15 6.5-15 14.6C17 37.5 32 52 32 52s15-14.5 15-25.4C47 18.5 40.3 12 32 12z' fill='%23ff5a3c'/%3E%3Ccircle cx='32' cy='27' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="band">
-  <div class="wrap top">
-    <div>
-      <h1>Travel journal</h1>
-      <p>Every trip, its photos and notes, and every place you've been on one map.</p>
+<a class="skip" href="#trips">Skip to trips</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap navin">
+    <a class="brand" href="#top" aria-label="Travel journal, back to top">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6" fill="#fff" stroke="none"/></svg></span>
+      Travel journal
+    </a>
+    <div class="links">
+      <a href="#top">Map</a>
+      <a href="#trips">Trips</a>
+      <a href="#backup">Backup</a>
     </div>
-    <ul class="stats" id="stats">
-      <li><b id="sTrips">0</b><span>trips</span></li>
-      <li><b id="sPlaces">0</b><span>places</span></li>
-      <li><b id="sDays">0</b><span>days away</span></li>
-      <li><b id="sPhotos">0</b><span>photos</span></li>
+    <div class="navacts">
+      <button type="button" class="icon ghost" id="themeBtn" aria-label="Colour theme"><i data-ic="auto"></i></button>
+      <button type="button" class="pri" id="newBtn" disabled><i data-ic="plus"></i><span>New trip</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div id="map" role="img" aria-label="World map with a pin for every place visited"></div>
+  <div class="mapnote" id="mapNote">Loading the map…</div>
+  <div class="mapctl" aria-label="Map controls">
+    <button type="button" class="icon" id="zIn" aria-label="Zoom in"><i data-ic="plus"></i></button>
+    <button type="button" class="icon" id="zOut" aria-label="Zoom out"><i data-ic="minus"></i></button>
+    <button type="button" class="icon" id="zFit" aria-label="Show the whole world"><i data-ic="globe"></i></button>
+  </div>
+  <div class="panel">
+    <p class="kicker">Your travel map</p>
+    <h1>My travels</h1>
+    <p class="sum" id="sum">Opening your journal…</p>
+    <ul class="stats">
+      <li><b id="sTrips">0</b><span>Trips</span></li>
+      <li><b id="sPlaces">0</b><span>Places</span></li>
+      <li><b id="sDays">0</b><span>Days away</span></li>
+      <li><b id="sPhotos">0</b><span>Photos</span></li>
     </ul>
-    <div class="acts">
-      <button id="themeBtn" type="button" aria-label="Colour theme: automatic">◐ Auto</button>
-      <button class="pri" id="newBtn" disabled>+ New trip</button>
-    </div>
+    <p class="maphint"><i data-ic="pin"></i>Tap a pin to open its trip</p>
   </div>
 </header>
 
-<section class="mapband" aria-label="Map of places visited">
-  <div id="map"></div>
-  <div class="mapnote" id="mapNote">Loading the map…</div>
-  <div class="maphint">Scroll or pinch to zoom · tap a pin to open its trip</div>
-</section>
-
-<main class="wrap">
+<main class="wrap" id="trips">
   <div class="bar">
-    <h2>Trips</h2>
-    <input id="q" type="search" placeholder="Search trips, places, notes" aria-label="Search trips">
-    <select id="sort" aria-label="Sort trips">
-      <option value="new">Newest first</option>
-      <option value="old">Oldest first</option>
-      <option value="az">A to Z</option>
-    </select>
+    <div class="bartitle">
+      <h2>Trips</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tools">
+      <label class="search"><i data-ic="search"></i><input id="q" type="search" placeholder="Search trips, places, notes" aria-label="Search trips"></label>
+      <select id="sort" aria-label="Sort trips">
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+        <option value="az">A to Z</option>
+      </select>
+    </div>
   </div>
-  <p class="status" id="status">Opening your journal…</p>
+  <p class="status" id="status" role="status"></p>
   <div class="grid" id="grid"></div>
 </main>
 
-<footer class="foot">
+<footer class="foot" id="backup">
   <div class="wrap footin">
-    <p class="hint" id="saveNote">Your trips are saved in this browser.</p>
-    <div class="footacts">
-      <button type="button" id="exportBtn">Download backup</button>
-      <label class="file">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label>
+    <div class="footcol">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6" fill="#fff" stroke="none"/></svg></span>
+        Travel journal
+      </a>
+      <p>Trips, photos, notes and every place you've been, kept in one place.</p>
+    </div>
+    <div class="footcol">
+      <h2>Your data</h2>
+      <p id="saveNote">Your trips are saved in this browser.</p>
+      <div class="footacts">
+        <button type="button" id="exportBtn"><i data-ic="download"></i>Download backup</button>
+        <label class="file"><i data-ic="upload"></i>Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label>
+      </div>
     </div>
   </div>
+  <div class="wrap legal">© <span id="year">2026</span> Travel journal</div>
 </footer>
 
 <dialog id="view" aria-labelledby="vTitle">
-  <div class="dh"><h2 id="vTitle"></h2><button class="x" data-close aria-label="Close">×</button></div>
-  <div class="db">
+  <div class="vtop">
     <div id="vGal"></div>
-    <div class="meta" id="vMeta"></div>
-    <div><div class="hint mb8">Places — tap one to see it on the map</div><div class="chips" id="vPlaces"></div></div>
-    <p class="notes" id="vNotes"></p>
+    <button class="icon close" data-close aria-label="Close"><i data-ic="x"></i></button>
+  </div>
+  <div class="db">
+    <div>
+      <h2 id="vTitle"></h2>
+      <div class="vmeta" id="vMeta"></div>
+    </div>
+    <section>
+      <h3 class="sub">Route</h3>
+      <p class="hint">Tap a place to see it on the map.</p>
+      <div class="chips" id="vPlaces"></div>
+    </section>
+    <section id="vNotesWrap">
+      <h3 class="sub">Notes</h3>
+      <p class="notes" id="vNotes"></p>
+    </section>
   </div>
   <div class="df">
-    <button class="left" id="vDel">Delete</button>
+    <button class="left danger" id="vDel"><i data-ic="trash"></i><span>Delete</span></button>
     <button data-close>Close</button>
-    <button class="pri" id="vEdit">Edit trip</button>
+    <button class="pri" id="vEdit"><i data-ic="edit"></i>Edit trip</button>
   </div>
 </dialog>
 
 <dialog id="ed" aria-labelledby="eTitle">
   <form id="eForm" novalidate>
-    <div class="dh"><h2 id="eTitle">New trip</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+    <div class="dh"><h2 id="eTitle">New trip</h2><button type="button" class="icon ghost" data-close aria-label="Close"><i data-ic="x"></i></button></div>
     <div class="db">
       <label>Trip name<input id="fTitle" required maxlength="80" placeholder="e.g. Weekend in the Drakensberg"></label>
       <div class="row2">
@@ -103,7 +149,7 @@
       <div class="stack">
         <span class="flabel">Photos</span>
         <div class="thumbs" id="fPhotos"></div>
-        <div><label class="file">+ Add photos<input id="fFile" type="file" accept="image/*" multiple></label></div>
+        <div><label class="file"><i data-ic="camera"></i>Add photos<input id="fFile" type="file" accept="image/*" multiple></label></div>
         <p class="hint" id="photoHint"></p>
       </div>
       <p class="err" id="eErr" role="alert"></p>
@@ -116,7 +162,7 @@
 </dialog>
 
 <div class="toast hide" id="toast" role="status"><span id="tMsg"></span><button id="tBtn">Undo</button></div>
-<div class="probe" aria-hidden="true"><i id="pLand" style="color:var(--land)"></i><i id="pLine" style="color:var(--line)"></i><i id="pHi" style="color:var(--landhi)"></i><i id="pInk" style="color:var(--ink)"></i><i id="pCard" style="color:var(--card)"></i></div>
+<div class="probe" aria-hidden="true"><i id="pLand" style="color:var(--land)"></i><i id="pLine" style="color:var(--border)"></i><i id="pHi" style="color:var(--landhi)"></i><i id="pInk" style="color:var(--ink)"></i><i id="pCard" style="color:var(--card)"></i></div>
 
 <script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>

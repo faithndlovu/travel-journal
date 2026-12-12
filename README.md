@@ -13,7 +13,8 @@ It needs an internet connection to load the fonts and the map library
 
 - Trips with a name, dates, notes and photos (pick a cover, swipe through the rest)
 - Places from a list of about 140 cities, typed coordinates (`-33.92, 18.42`), or a pin dropped on the map
-- World map with every place pinned and each trip's route drawn between its stops
+- Full-width world map with every place pinned, each trip's route drawn between its stops, and zoom buttons (the mouse wheel scrolls the page, not the map)
+- Trip cards with the cover photo, or an illustrated landscape when a trip has no photos
 - Search, sort, delete with undo, and totals for trips, places, days and photos
 - Backup and restore: download the whole journal as a `.json` file and load it back later or in another browser
 - Light, dark or automatic colour theme, remembered between visits
