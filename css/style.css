@@ -33,7 +33,7 @@ input,select,textarea{background:var(--card);border:1.5px solid var(--line);bord
 .mapnote{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
 
 /* Trips list */
-main{padding-block:28px 60px}
+main.wrap{padding-block:28px 60px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .bar h2{font-size:30px;margin-right:auto}
 .bar input{width:min(280px,100%)}.bar select{width:auto}
