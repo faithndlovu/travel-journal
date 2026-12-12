@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel journal</title>
+<meta name="description" content="Log your trips with photos, notes and a map of every place you've visited.">
+<meta name="theme-color" content="#0b4a5b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4a5b'/%3E%3Cpath d='M32 12c-8.3 0-15 6.5-15 14.6C17 37.5 32 52 32 52s15-14.5 15-25.4C47 18.5 40.3 12 32 12z' fill='%23ff5a3c'/%3E%3Ccircle cx='32' cy='27' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
+<script src="js/theme.js"></script>
+<meta name="claude:search" content="A personal travel journal app for logging trips with dates, notes, photos and the places visited. Every place appears as a pin on an interactive world map, with each trip's route drawn between its stops. Trips show as photo cards you can search, sort, open, edit and delete. Works like a travel diary, trip log or scrapbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Travel journal</h1>
+      <p>Every trip, its photos and notes, and every place you've been on one map.</p>
+    </div>
+    <ul class="stats" id="stats">
+      <li><b id="sTrips">0</b><span>trips</span></li>
+      <li><b id="sPlaces">0</b><span>places</span></li>
+      <li><b id="sDays">0</b><span>days away</span></li>
+      <li><b id="sPhotos">0</b><span>photos</span></li>
+    </ul>
+    <div class="acts">
+      <button id="themeBtn" type="button" aria-label="Colour theme: automatic">◐ Auto</button>
+      <button class="pri" id="newBtn" disabled>+ New trip</button>
+    </div>
+  </div>
+</header>
+
+<section class="mapband" aria-label="Map of places visited">
+  <div id="map"></div>
+  <div class="mapnote" id="mapNote">Loading the map…</div>
+  <div class="maphint">Scroll or pinch to zoom · tap a pin to open its trip</div>
+</section>
+
+<main class="wrap">
+  <div class="bar">
+    <h2>Trips</h2>
+    <input id="q" type="search" placeholder="Search trips, places, notes" aria-label="Search trips">
+    <select id="sort" aria-label="Sort trips">
+      <option value="new">Newest first</option>
+      <option value="old">Oldest first</option>
+      <option value="az">A to Z</option>
+    </select>
+  </div>
+  <p class="status" id="status">Opening your journal…</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap footin">
+    <p class="hint" id="saveNote">Your trips are saved in this browser.</p>
+    <div class="footacts">
+      <button type="button" id="exportBtn">Download backup</button>
+      <label class="file">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label>
+    </div>
+  </div>
+</footer>
+
+<dialog id="view" aria-labelledby="vTitle">
+  <div class="dh"><h2 id="vTitle"></h2><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <div id="vGal"></div>
+    <div class="meta" id="vMeta"></div>
+    <div><div class="hint mb8">Places — tap one to see it on the map</div><div class="chips" id="vPlaces"></div></div>
+    <p class="notes" id="vNotes"></p>
+  </div>
+  <div class="df">
+    <button class="left" id="vDel">Delete</button>
+    <button data-close>Close</button>
+    <button class="pri" id="vEdit">Edit trip</button>
+  </div>
+</dialog>
+
+<dialog id="ed" aria-labelledby="eTitle">
+  <form id="eForm" novalidate>
+    <div class="dh"><h2 id="eTitle">New trip</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+    <div class="db">
+      <label>Trip name<input id="fTitle" required maxlength="80" placeholder="e.g. Weekend in the Drakensberg"></label>
+      <div class="row2">
+        <label>From<input id="fStart" type="date"></label>
+        <label>To<input id="fEnd" type="date"></label>
+      </div>
+      <div class="stack">
+        <label for="fPlace">Places visited</label>
+        <div class="chips" id="fPlaces"></div>
+        <div class="addp">
+          <input id="fPlace" list="cities" placeholder="Type a city, or a name then tap the map" autocomplete="off">
+          <button type="button" id="fAdd">Add</button>
+        </div>
+        <datalist id="cities"></datalist>
+        <div id="pick"></div>
+        <p class="hint" id="pickHint">Tap the map to drop a pin. It takes the name typed above.</p>
+      </div>
+      <label>Notes<textarea id="fNotes" rows="6" placeholder="What happened, what you ate, who you met…"></textarea></label>
+      <div class="stack">
+        <span class="flabel">Photos</span>
+        <div class="thumbs" id="fPhotos"></div>
+        <div><label class="file">+ Add photos<input id="fFile" type="file" accept="image/*" multiple></label></div>
+        <p class="hint" id="photoHint"></p>
+      </div>
+      <p class="err" id="eErr" role="alert"></p>
+    </div>
+    <div class="df">
+      <button type="button" data-close>Cancel</button>
+      <button class="pri" id="eSave" type="submit">Save trip</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast hide" id="toast" role="status"><span id="tMsg"></span><button id="tBtn">Undo</button></div>
+<div class="probe" aria-hidden="true"><i id="pLand" style="color:var(--land)"></i><i id="pLine" style="color:var(--line)"></i><i id="pHi" style="color:var(--landhi)"></i><i id="pInk" style="color:var(--ink)"></i><i id="pCard" style="color:var(--card)"></i></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/4.9.0/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
